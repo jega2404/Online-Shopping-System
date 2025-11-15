@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card {
+            height: 100%;
+            min-height: 450px; /* same box height */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-img-top {
+            height: 180px;       /* fixed image height */
+            object-fit: cover;   /* crop proportionally */
+            border-radius: 8px;
+        }
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-body .btn {
+            margin-top: auto; /* button always at bottom */
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand me-5" th:href="@{/home}">Shopify</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item me-5"><a class="nav-link" th:href="@{/home}">Home</a></li>
+                <li class="nav-item me-5"><a class="nav-link" th:href="@{/products}">Products</a></li>
+                <li class="nav-item me-5"><a class="nav-link active" th:href="@{/cart/view}">Cart</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5 pt-5">
+    <h2 class="text-center mb-4 fw-bold">Your Cart</h2>
+
+    <!-- Empty cart -->
+    <div th:if="${#lists.isEmpty(cartItems)}">
+        <p class="text-center">Your cart is empty.</p>
+<!--        <a th:href="@{/products}" class="btn btn-primary d-block mx-auto">Add Products</a>-->
+    </div>
+
+    <!-- Cart items -->
+    <div class="row justify-content-center g-4" th:if="${!#lists.isEmpty(cartItems)}">
+        <div class="col-md-3 col-sm-6" th:each="p : ${cartItems}">
+            <div class="card shadow-sm">
+                <img th:src="@{${p.productImage}}" class="card-img-top" alt="Product Image">
+                <div class="card-body p-2">
+                    <h6 class="card-title fw-bold text-primary mb-1" th:text="${p.productName}"></h6>
+                    <p class="card-text text-muted small mb-2" th:text="${p.productDesc}"></p>
+                    <p class="fw-bold text-success mb-2">₹<span th:text="${p.productPrice}"></span></p>
+                    <a th:href="@{/cart/remove/{id}(id=${p.productId})}"
+                       class="btn btn-sm btn-danger w-100">Remove</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add more products -->
+    <div class="mt-4 text-center">
+        <a th:href="@{/products}" class="btn btn-success">Add New Product</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

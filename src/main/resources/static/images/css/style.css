@@ -1,0 +1,9 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.navbar-custom {
+    background: linear-gradient(90deg, #8B0000, #B22222);
+}

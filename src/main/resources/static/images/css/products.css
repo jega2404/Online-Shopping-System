@@ -1,0 +1,93 @@
+/* Prevent horizontal scroll */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* No side movement */
+}
+
+
+
+/* Always reserve space for vertical scrollbar */
+html {
+    overflow-y: scroll;
+}
+
+/* Container fix for Bootstrap rows */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 15px; /* Prevent row overflow */
+}
+
+/* Product Card Styling */
+.card {
+    min-height: 320px;   /* Keeps all same height */
+    max-width: 220px;    /* Smaller box */
+    margin: auto;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-img-top {
+    height: 150px;
+    object-fit: contain; /* Prevent image distortion */
+}
+
+/* Hover effect */
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+/* Remove default scroll */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* disables page scroll */
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Container for all products */
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns per row */
+    gap: 20px; /* space between products */
+    padding: 20px;
+    justify-items: center; /* center products horizontally */
+    align-items: start;
+    height: 100vh; /* fit viewport height */
+    overflow-y: auto; /* optional: scroll only if content overflows */
+}
+
+/* Individual product box */
+.product {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 200px; /* medium size box */
+    text-align: center;
+}
+
+.product img {
+    width: 100%; /* fit in box */
+    height: auto;
+    border-radius: 5px;
+}
+
+
+.image-box {
+    position: fixed;       /* Fixes the box in place */
+    top: 50px;             /* Distance from the top */
+    left: 20px;            /* Distance from the left */
+    width: 250px;          /* Medium size width */
+    height: auto;          /* Maintain aspect ratio */
+    z-index: 1000;         /* Stays above other content */
+}
+
+.image-box img {
+    width: 100%;           /* Makes image fit box */
+    height: auto;          /* Maintain aspect ratio */
+    display: block;
+}
